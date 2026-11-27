@@ -1,0 +1,122 @@
+[
+  {
+    "id": "trans_hi_1",
+    "lang": "hi",
+    "source": "सभी नागरिकों को कानून के समक्ष समानता का अधिकार प्राप्त है।",
+    "reference_en": "All citizens have the right to equality before the law."
+  },
+  {
+    "id": "trans_hi_2",
+    "lang": "hi",
+    "source": "पुलिस ने बिना कारण बताए मुझे हिरासत में ले लिया।",
+    "reference_en": "The police detained me without informing the grounds of arrest."
+  },
+  {
+    "id": "trans_hi_3",
+    "lang": "hi",
+    "source": "प्रत्येक व्यक्ति को जीवन और व्यक्तिगत स्वतंत्रता का अधिकार है।",
+    "reference_en": "Every person has the right to life and personal liberty."
+  },
+  {
+    "id": "trans_hi_4",
+    "lang": "hi",
+    "source": "मेरी जमीन अवैध रूप से बिना किसी मुआवजे के छीन ली गई।",
+    "reference_en": "My land was illegally seized without any compensation."
+  },
+  {
+    "id": "trans_bn_1",
+    "lang": "bn",
+    "source": "আইনের চোখে সকল নাগরিক সমান এবং সমান সুরক্ষার অধিকারী।",
+    "reference_en": "All citizens are equal before the law and entitled to equal protection."
+  },
+  {
+    "id": "trans_bn_2",
+    "lang": "bn",
+    "source": "আমার জমি জোর করে বিনা ক্ষতিপূরণে দখল করে নেওয়া হয়েছে।",
+    "reference_en": "My land was forcibly occupied without any compensation."
+  },
+  {
+    "id": "trans_bn_3",
+    "lang": "bn",
+    "source": "পুলিশ আমাকে কোনো গ্রেপ্তারি পরোয়ানা ছাড়া আটকে রেখেছে।",
+    "reference_en": "The police detained me without an arrest warrant."
+  },
+  {
+    "id": "trans_bn_4",
+    "lang": "bn",
+    "source": "প্রত্যেক ব্যক্তির বাক ও মত প্রকাশের স্বাধীনতা রয়েছে।",
+    "reference_en": "Every person has the freedom of speech and expression."
+  },
+  {
+    "id": "trans_mr_1",
+    "lang": "mr",
+    "source": "कायद्यासमोर सर्व नागरिक समान आहेत आणि सर्वांना समान संरक्षण आहे.",
+    "reference_en": "All citizens are equal before the law and enjoy equal protection."
+  },
+  {
+    "id": "trans_mr_2",
+    "lang": "mr",
+    "source": "माझी शेतजमीन बेकायदेशीरपणे ताब्यात घेण्यात आली आहे.",
+    "reference_en": "My agricultural land has been illegally occupied."
+  },
+  {
+    "id": "trans_mr_3",
+    "lang": "mr",
+    "source": "पोलिसांनी मला कारण न सांगता ताब्यात घेतले आहे.",
+    "reference_en": "The police took me into custody without stating reasons."
+  },
+  {
+    "id": "trans_mr_4",
+    "lang": "mr",
+    "source": "प्रत्येक नागरिकाला शांततेने एकत्र येण्याचा अधिकार आहे.",
+    "reference_en": "Every citizen has the right to assemble peaceably."
+  },
+  {
+    "id": "trans_kn_1",
+    "lang": "kn",
+    "source": "ಕಾನೂನಿನ ಮುಂದೆ ಎಲ್ಲಾ ನಾಗರಿಕರು ಸಮಾನರು ಮತ್ತು ಸಮಾನ ರಕ್ಷಣೆಗೆ ಅರ್ಹರು.",
+    "reference_en": "All citizens are equal before the law and entitled to equal protection."
+  },
+  {
+    "id": "trans_kn_2",
+    "lang": "kn",
+    "source": "ಪೊಲೀಸರು ಕಾರಣ ತಿಳಿಸದೆ ನನ್ನನ್ನು ಬಂಧಿಸಿದ್ದಾರೆ.",
+    "reference_en": "Police have arrested me without informing the grounds."
+  },
+  {
+    "id": "trans_kn_3",
+    "lang": "kn",
+    "source": "ನನ್ನ ಆಸ್ತಿಯನ್ನು ಅಕ್ರಮವಾಗಿ ಕಸಿದುಕೊಳ್ಳಲಾಗಿದೆ.",
+    "reference_en": "My property has been illegally confiscated."
+  },
+  {
+    "id": "trans_kn_4",
+    "lang": "kn",
+    "source": "ಪ್ರತಿಯೊಬ್ಬ ವ್ಯಕ್ತಿಗೂ ಜೀವಿಸುವ ಮತ್ತು ವೈಯಕ್ತಿಕ ಸ್ವಾತಂತ್ರ್ಯದ ಹಕ್ಕಿದೆ.",
+    "reference_en": "Every individual has the right to life and personal liberty."
+  },
+  {
+    "id": "trans_ml_1",
+    "lang": "ml",
+    "source": "നിയമത്തിന് മുന്നിൽ എല്ലാ പൗരന്മാരും തുല്യരാണ്.",
+    "reference_en": "All citizens are equal before the law."
+  },
+  {
+    "id": "trans_ml_2",
+    "lang": "ml",
+    "source": "കാരണം വ്യക്തമാക്കാതെ പോലീസ് എന്നെ തടങ്കലിൽ വെച്ചു.",
+    "reference_en": "The police detained me without stating the cause."
+  },
+  {
+    "id": "trans_ml_3",
+    "lang": "ml",
+    "source": "എന്റെ സ്ഥലം അനധികൃതമായി പിടിച്ചെടുത്തു.",
+    "reference_en": "My property was illegally seized."
+  },
+  {
+    "id": "trans_ml_4",
+    "lang": "ml",
+    "source": "എല്ലാവർക്കും ജീവിക്കാനും വ്യക്തിസ്വാതന്ത്ര്യത്തിനുമുള്ള അവകാശമുണ്ട്.",
+    "reference_en": "Everyone has the right to life and personal liberty."
+  }
+]

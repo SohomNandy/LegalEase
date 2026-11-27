@@ -1,0 +1,21 @@
+LegalEase - Multilingual Indian Legal Assistant
+Copyright 2026 LegalEase Contributors
+
+This project includes and attributes the following third-party datasets, models, and fonts:
+
+1. Hugging Face Datasets:
+   - vihaannnn/Chunked-Indian-Supreme-Court-Judgements (MIT License)
+   - nisaar/Constitution_Of_India_Instruction_Set (Apache 2.0 License)
+   - RaagulQB/Indian-Constitution-Instruct-test (Open Data)
+
+2. Typography:
+   - Google Fonts Noto Sans (Latin, Devanagari, Bengali, Kannada, Malayalam)
+   - Licensed under the SIL Open Font License 1.1
+
+3. Models & APIs:
+   - Groq Cloud API (Whisper STT, Orpheus TTS, Qwen 3 family LLM)
+   - Piper Voices (MIT / Open Dataset licenses per model card)
+   - Meta MMS-TTS (CC-BY-NC-4.0, non-commercial flag-gated)
+
+4. Official Government Data:
+   - Legislative Department, Ministry of Law and Justice, Government of India (legislative.gov.in)

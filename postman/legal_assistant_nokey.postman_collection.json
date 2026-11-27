@@ -1,0 +1,191 @@
+{
+  "info": {
+    "name": "LegalEase Assistant API - No Key Gate",
+    "_postman_id": "d2e8c9f3-1a4b-5c6d-7e8f-901234567def",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "#48 Main Screen",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/"
+      }
+    },
+    {
+      "name": "#1 Health",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/health"
+      }
+    },
+    {
+      "name": "#49 Setup Status",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/setup/status"
+      }
+    },
+    {
+      "name": "#23 Languages",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/languages"
+      }
+    },
+    {
+      "name": "#24 Language Detect",
+      "request": {
+        "method": "POST",
+        "url": "{{base_url}}/language/detect",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"text\": \"\u092e\u093e\u091d\u0940 \u091c\u092e\u0940\u0928\"}"
+        }
+      }
+    },
+    {
+      "name": "#2 Allowlist",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/compliance/allowlist"
+      }
+    },
+    {
+      "name": "#7 Datasets Candidates",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/datasets/candidates"
+      }
+    },
+    {
+      "name": "#52 Datasets Manual Manifest",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/datasets/manual-manifest"
+      }
+    },
+    {
+      "name": "#55 Scrape Sources",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/scrape/sources"
+      }
+    },
+    {
+      "name": "#27 Constitution Article 21",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/constitution/articles/21"
+      }
+    },
+    {
+      "name": "#29 Verify Article",
+      "request": {
+        "method": "POST",
+        "url": "{{base_url}}/verify/article",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"article_no\": \"21\"}"
+        }
+      }
+    },
+    {
+      "name": "#31 Verify Citations",
+      "request": {
+        "method": "POST",
+        "url": "{{base_url}}/verify/citations",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"articles\": [\"21\"]}"
+        }
+      }
+    },
+    {
+      "name": "#32 Voices List",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/voices"
+      }
+    },
+    {
+      "name": "#34 Preferences",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/users/u_nokey/preferences"
+      }
+    },
+    {
+      "name": "#38 Voice Command Lexical",
+      "request": {
+        "method": "POST",
+        "url": "{{base_url}}/voice/command",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/x-www-form-urlencoded"
+          }
+        ],
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            {
+              "key": "text",
+              "value": "stop"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "#44 Metadata",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/metadata?user_id=u_nokey"
+      }
+    },
+    {
+      "name": "#47 Delete User Data",
+      "request": {
+        "method": "DELETE",
+        "url": "{{base_url}}/users/u_nokey/data"
+      }
+    },
+    {
+      "name": "#3 Compliance Report",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/compliance/report"
+      }
+    },
+    {
+      "name": "N7 Transcribe Key Not Set (503)",
+      "request": {
+        "method": "POST",
+        "url": "{{base_url}}/transcribe",
+        "body": {
+          "mode": "formdata",
+          "formdata": []
+        }
+      }
+    }
+  ]
+}

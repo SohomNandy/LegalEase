@@ -1,0 +1,14 @@
+.env
+.git
+.github
+data/
+manual_data/
+models/
+__pycache__
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache
+*.mp4
+Recording*
+LegalEase.txt

@@ -1,0 +1,25 @@
+sources:
+  - id: pub_constitution_legislative
+    host: legislative.gov.in
+    name: "Official Constitution PDFs - Dept of Legal Affairs"
+    content: "constitution"
+    kind: "constitution"
+    terms_url: "https://legislative.gov.in/website-policy"
+    url_pattern: "https://legislative.gov.in/constitution-of-india"
+    enabled: true
+  - id: pub_constitution_indiagov
+    host: www.india.gov.in
+    name: "Constitution of India – full text page"
+    content: "constitution"
+    kind: "constitution"
+    terms_url: "https://www.india.gov.in/website-policies"
+    url_pattern: "https://www.india.gov.in/my-government/constitution-india"
+    enabled: true
+  - id: pub_constitution_mea
+    host: www.mea.gov.in
+    name: "Ministry of External Affairs Constitution PDFs"
+    content: "constitution"
+    kind: "constitution"
+    terms_url: "https://www.mea.gov.in/terms-and-conditions.htm"
+    url_pattern: "https://www.mea.gov.in/coi.htm"
+    enabled: true

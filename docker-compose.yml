@@ -1,0 +1,40 @@
+services:
+  app:
+    build:
+      context: .
+      args:
+        INSTALL_TTS_EXTRAS: ${INSTALL_TTS_EXTRAS:-false}
+    ports:
+      - "8000:8000"
+    environment:
+      GROQ_API_KEY: ${GROQ_API_KEY:-}
+      HF_TOKEN: ${HF_TOKEN:-}
+      ALLOW_OUT_OF_LIST_MODELS: ${ALLOW_OUT_OF_LIST_MODELS:-false}
+      ALLOW_NONCOMMERCIAL_MODELS: ${ALLOW_NONCOMMERCIAL_MODELS:-false}
+      METADATA_RETENTION_DAYS: ${METADATA_RETENTION_DAYS:-90}
+      PUBLIC_BASE_URL: ${PUBLIC_BASE_URL:-}
+      ALLOW_PUBLIC_SCRAPING: ${ALLOW_PUBLIC_SCRAPING:-false}
+      SCRAPE_ALLOWED_HOSTS: ${SCRAPE_ALLOWED_HOSTS:-}
+      SCRAPE_DELAY_SECONDS: ${SCRAPE_DELAY_SECONDS:-2}
+      ALLOW_UNLICENSED: ${ALLOW_UNLICENSED:-false}
+      KAGGLE_USERNAME: ${KAGGLE_USERNAME:-}
+      KAGGLE_KEY: ${KAGGLE_KEY:-}
+      QDRANT_URL: ${QDRANT_URL:-}
+      QDRANT_API_KEY: ${QDRANT_API_KEY:-}
+      EMBEDDING_BACKEND: ${EMBEDDING_BACKEND:-sentence-transformers}
+      EMBEDDING_MODEL_DIR: ${EMBEDDING_MODEL_DIR:-}
+      PIPER_VOICE_DIR: ${PIPER_VOICE_DIR:-/app/data/voices/piper}
+      HF_HUB_OFFLINE: ${HF_HUB_OFFLINE:-false}
+    volumes:
+      - app_data:/app/data
+      - ./manual_data:/app/data/manual
+      - ./models:/app/models
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://127.0.0.1:8000/health', timeout=4)"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+    restart: unless-stopped
+volumes:
+  app_data:

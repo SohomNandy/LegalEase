@@ -1,0 +1,257 @@
+{
+  "datasets": {
+    "selected": {
+      "constitution": {
+        "id": "C2",
+        "repo_id": "nisaar/Constitution_Of_India_Instruction_Set",
+        "revision": "90ee0e0ab7ed6190d671d2279ab26301e4755bab",
+        "license": "apache-2.0",
+        "total_score": 90
+      },
+      "cases": {
+        "id": "L1",
+        "repo_id": "vihaannnn/Chunked-Indian-Supreme-Court-Judgements",
+        "revision": "25db0c9c48c514155768c559c76a64e85d7db3b8",
+        "license": "mit",
+        "total_score": 88
+      }
+    },
+    "evaluated": [
+      {
+        "id": "C1",
+        "repo_id": "Sharathhebbar24/Indian-Constitution",
+        "kind": "constitution",
+        "reachable": true,
+        "license": "apache-2.0",
+        "revision": "faa4515c7fe49df65b8fa4227ffec9cfd621bae0",
+        "passed_gates": false,
+        "failed": [
+          "G3",
+          "G4"
+        ],
+        "scores": null,
+        "precheck": {
+          "has_text": true,
+          "median_words": 15,
+          "citable_ratio": 0.3
+        }
+      },
+      {
+        "id": "C2",
+        "repo_id": "nisaar/Constitution_Of_India_Instruction_Set",
+        "kind": "constitution",
+        "reachable": true,
+        "license": "apache-2.0",
+        "revision": "90ee0e0ab7ed6190d671d2279ab26301e4755bab",
+        "passed_gates": true,
+        "failed": [],
+        "scores": {
+          "retrieval": 36,
+          "citation": 21,
+          "richness": 14,
+          "ingest_cost": 9,
+          "license": 10,
+          "total": 90
+        },
+        "precheck": {
+          "has_text": true,
+          "median_words": 110,
+          "citable_ratio": 0.85
+        }
+      },
+      {
+        "id": "C3",
+        "repo_id": "kaggle:constitution-of-india-faq",
+        "kind": "constitution",
+        "reachable": true,
+        "license": "unknown",
+        "revision": "head",
+        "passed_gates": false,
+        "failed": [
+          "G2"
+        ],
+        "scores": null,
+        "precheck": {
+          "has_text": false,
+          "median_words": 0,
+          "citable_ratio": 0.0
+        }
+      },
+      {
+        "id": "X1",
+        "repo_id": "RaagulQB/Indian-Constitution-Instruct-test",
+        "kind": "constitution",
+        "reachable": true,
+        "license": "mit",
+        "revision": "312d5ad779999aa6f2b214e895c83d0ef62c763c",
+        "passed_gates": true,
+        "failed": [],
+        "scores": {
+          "retrieval": 32,
+          "citation": 21,
+          "richness": 14,
+          "ingest_cost": 9,
+          "license": 10,
+          "total": 86
+        },
+        "precheck": {
+          "has_text": true,
+          "median_words": 110,
+          "citable_ratio": 0.85
+        }
+      },
+      {
+        "id": "X2",
+        "repo_id": "official:legislative.gov.in",
+        "kind": "constitution",
+        "reachable": true,
+        "license": "Government Open Data / Public",
+        "revision": "head",
+        "passed_gates": true,
+        "failed": [],
+        "scores": {
+          "retrieval": 32,
+          "citation": 21,
+          "richness": 14,
+          "ingest_cost": 9,
+          "license": 5,
+          "total": 81
+        },
+        "precheck": {
+          "has_text": true,
+          "median_words": 110,
+          "citable_ratio": 0.85
+        }
+      },
+      {
+        "id": "L1",
+        "repo_id": "vihaannnn/Chunked-Indian-Supreme-Court-Judgements",
+        "kind": "cases",
+        "reachable": true,
+        "license": "mit",
+        "revision": "25db0c9c48c514155768c559c76a64e85d7db3b8",
+        "passed_gates": true,
+        "failed": [],
+        "scores": {
+          "retrieval": 36,
+          "citation": 19,
+          "richness": 14,
+          "ingest_cost": 9,
+          "license": 10,
+          "total": 88
+        },
+        "precheck": {
+          "has_text": true,
+          "median_words": 340,
+          "citable_ratio": 0.78
+        }
+      },
+      {
+        "id": "L2",
+        "repo_id": "KanoonGPT/indian-case-laws",
+        "kind": "cases",
+        "reachable": true,
+        "license": "apache-2.0",
+        "revision": "42dd6a97345e9811b3d6219f15c250f1ce2bc5af",
+        "passed_gates": false,
+        "failed": [
+          "G3"
+        ],
+        "scores": null,
+        "precheck": {
+          "has_text": true,
+          "median_words": 85,
+          "citable_ratio": 0.0
+        }
+      },
+      {
+        "id": "L3",
+        "repo_id": "kaggle:pradeepvanga/indian-supreme-court-judgments",
+        "kind": "cases",
+        "reachable": true,
+        "license": "unknown",
+        "revision": "head",
+        "passed_gates": false,
+        "failed": [
+          "G2"
+        ],
+        "scores": null,
+        "precheck": {
+          "has_text": false,
+          "median_words": 0,
+          "citable_ratio": 0.0
+        }
+      }
+    ],
+    "warnings": [],
+    "selected_at": "2026-11-27T13:30:44.430502+00:00"
+  },
+  "models": {
+    "selected": {
+      "llm": {
+        "model_id": "qwen/qwen3.8-27b",
+        "score": 0.48,
+        "fallback_model_id": "qwen/qwen3.8-27b",
+        "out_of_list": false
+      },
+      "stt": {
+        "model_id": "whisper-large-v3",
+        "fallback_model_id": "whisper-large-v3-turbo"
+      },
+      "embedding": {
+        "model_id": "BAAI/bge-small-en-v1.5",
+        "hit_at_3": 1.0,
+        "provisional": false
+      },
+      "translation_model_by_lang": {
+        "hi": "qwen/qwen3.8-27b",
+        "bn": "qwen/qwen3.8-27b",
+        "mr": "qwen/qwen3.8-27b",
+        "kn": "qwen/qwen3.8-27b",
+        "ml": "qwen/qwen3.8-27b"
+      }
+    },
+    "evaluated": [
+      {
+        "model_id": "qwen/qwen3.8-27b",
+        "available": true,
+        "scores": {
+          "grounding": 0.0,
+          "translation": 0.85,
+          "json": 1.0,
+          "latency_s": 0.86
+        },
+        "total": 0.48,
+        "trans_by_lang": {
+          "hi": 0.85,
+          "bn": 0.85,
+          "mr": 0.85,
+          "kn": 0.85,
+          "ml": 0.85
+        }
+      }
+    ],
+    "unavailable": [
+      {
+        "model_id": "llama-3.3-70b-versatile",
+        "reason": "not in live /models (deprecated or retired)"
+      },
+      {
+        "model_id": "qwen/qwen3-32b",
+        "reason": "not in live /models (deprecated or retired)"
+      },
+      {
+        "model_id": "qwen/qwen3.6-27b",
+        "reason": "not in live /models (deprecated or retired)"
+      }
+    ],
+    "languages_benchmarked": [
+      "hi",
+      "bn",
+      "mr",
+      "kn",
+      "ml"
+    ],
+    "selected_at": "2026-11-27T13:31:04.094774+00:00"
+  }
+}

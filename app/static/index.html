@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LegalEase - Multilingual Indian Legal Assistant</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <div id="app-root">
+    <!-- Top Header -->
+    <header class="header">
+      <div class="logo-area">
+        <h1>⚖️ LegalEase</h1>
+        <p class="tagline">Multilingual Indian Legal Assistant (RAG) · Zero-Hallucination Law</p>
+      </div>
+      <div class="status-bar" id="status-bar">
+        <span class="chip chip-warn" id="chip-key">Groq Key: Checking...</span>
+        <span class="chip chip-neutral" id="chip-kb">KB: Checking...</span>
+        <span class="chip chip-info" id="chip-voice">Voice: Ready</span>
+      </div>
+    </header>
+
+    <!-- Key Warning Banner -->
+    <div id="banner-container" class="banner-container"></div>
+
+    <main class="main-content">
+      <!-- Navigation Tabs -->
+      <nav class="tabs">
+        <button class="tab-btn active" data-tab="tab-assistant">💬 Legal Assistant</button>
+        <button class="tab-btn" data-tab="tab-search">🔍 Search & Verify</button>
+        <button class="tab-btn" data-tab="tab-setup">⚙️ Setup & Knowledge Base</button>
+      </nav>
+
+      <!-- TAB 1: Legal Assistant -->
+      <section id="tab-assistant" class="tab-panel active">
+        <!-- Language Selector -->
+        <div class="lang-row">
+          <label class="section-label">Select Input Language:</label>
+          <div class="lang-chips" id="lang-chips">
+            <button class="lang-chip active" data-lang="auto">Auto (স্বয়ংক্রিয়)</button>
+            <button class="lang-chip" data-lang="en">English</button>
+            <button class="lang-chip" data-lang="hi">हिन्दी</button>
+            <button class="lang-chip" data-lang="bn">বাংলা</button>
+            <button class="lang-chip" data-lang="mr">मराठी</button>
+            <button class="lang-chip" data-lang="kn">ಕನ್ನಡ</button>
+            <button class="lang-chip" data-lang="ml">മലയാളം</button>
+          </div>
+          <p class="hint-text">Replies come back in the language you write or speak.</p>
+        </div>
+
+        <!-- Input Area -->
+        <div class="input-card">
+          <div class="input-container">
+            <textarea id="query-input" rows="4" placeholder="Describe your legal issue (e.g. 'Police detained me without giving grounds' or 'माझी जमीन जबरदस्तीने घेतली आहे')..."></textarea>
+            <div class="input-actions">
+              <button id="mic-btn" class="mic-btn" title="Click to speak">🎤 Speak</button>
+              <button id="submit-btn" class="btn btn-primary">Analyze Issue</button>
+            </div>
+          </div>
+          <div id="transcript-confirm" class="transcript-confirm hidden">
+            <p><strong>Speech Transcript Detected:</strong></p>
+            <textarea id="edit-transcript" rows="2"></textarea>
+            <div class="confirm-actions">
+              <button id="confirm-transcript-btn" class="btn btn-sm btn-success">Confirm & Analyze</button>
+              <button id="cancel-transcript-btn" class="btn btn-sm btn-secondary">Cancel</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Voice & Audio Settings -->
+        <div class="settings-strip">
+          <div class="voice-picker">
+            <label for="voice-select">Voice:</label>
+            <select id="voice-select"></select>
+            <button id="preview-voice-btn" class="btn btn-sm">Preview</button>
+            <button id="save-voice-btn" class="btn btn-sm">Save Preference</button>
+          </div>
+          <div class="rate-slider">
+            <label for="speed-slider">Speed: <span id="speed-val">1.0x</span></label>
+            <input type="range" id="speed-slider" min="0.8" max="1.25" step="0.05" value="1.0">
+          </div>
+        </div>
+
+        <!-- Results Display -->
+        <div id="result-card" class="result-card hidden">
+          <div class="result-header">
+            <h3>Legal Analysis & Verified Guidance</h3>
+            <div class="result-badges">
+              <span id="badge-lang" class="badge">Language: EN</span>
+              <span id="badge-status" class="badge badge-success">VERIFIED</span>
+            </div>
+          </div>
+
+          <div id="guidance-text" class="guidance-text"></div>
+
+          <div class="audio-controls">
+            <button id="tts-play-btn" class="btn btn-secondary">🔊 Read Aloud</button>
+            <button id="tts-stop-btn" class="btn btn-secondary">⏹ Stop</button>
+            <button id="receipt-download-btn" class="btn btn-primary">📄 Download Official PDF Receipt</button>
+          </div>
+
+          <!-- Verified Sources Panel -->
+          <div class="sources-panel">
+            <h4>Verified Dataset Sources (Authoritative Grounding)</h4>
+            <div id="sources-list" class="sources-list"></div>
+            <p id="currency-notice" class="currency-notice"></p>
+          </div>
+
+          <div class="disclaimer-box" id="disclaimer-box"></div>
+        </div>
+      </section>
+
+      <!-- TAB 2: Search & Verify -->
+      <section id="tab-search" class="tab-panel">
+        <div class="card">
+          <h3>Direct Legal Search (FTS5 Lexical & Hybrid RAG)</h3>
+          <p class="hint-text">Search the Constitution and Case Precedents. Every result is verified for SHA-256 cryptographic integrity.</p>
+          <div class="search-form">
+            <input type="text" id="search-input" placeholder="Search keywords (e.g. personal liberty, detention, Article 21)...">
+            <select id="search-target">
+              <option value="constitution">Constitution Provisions</option>
+              <option value="cases">Supreme Court Precedents</option>
+            </select>
+            <button id="search-btn" class="btn btn-primary">Search</button>
+          </div>
+          <div id="search-results" class="search-results"></div>
+        </div>
+
+        <div class="card" style="margin-top: 20px;">
+          <h3>Verify Citations & Quotes (Anti-Hallucination Tool)</h3>
+          <p class="hint-text">Test whether an Article exists and whether a cited quote is verbatim.</p>
+          <div class="verify-form">
+            <input type="text" id="verify-art-no" placeholder="Article No (e.g. 21, 22, 9999)">
+            <input type="text" id="verify-claimed-text" placeholder="Claimed Quote (optional)">
+            <button id="verify-art-btn" class="btn btn-secondary">Verify Article</button>
+          </div>
+          <div id="verify-result" class="verify-result"></div>
+        </div>
+      </section>
+
+      <!-- TAB 3: Setup & Knowledge Base -->
+      <section id="tab-setup" class="tab-panel">
+        <div class="card">
+          <h3>Knowledge Base Initialization</h3>
+          <p>Bootstrap the database with one click: selects datasets, ingests authoritative Articles and Precedents, and configures embedding and TTS models.</p>
+          <div class="bootstrap-actions">
+            <button id="bootstrap-btn" class="btn btn-primary">🚀 Set up knowledge base</button>
+            <button id="refresh-status-btn" class="btn btn-secondary">Check System Status</button>
+          </div>
+
+          <div id="progress-container" class="progress-container hidden">
+            <div class="progress-bar-bg"><div id="progress-bar-fill" class="progress-bar-fill"></div></div>
+            <p id="progress-text" class="progress-text">Job running: 0%</p>
+            <div id="job-steps" class="job-steps"></div>
+          </div>
+        </div>
+
+        <!-- Manual Datasets Manifest -->
+        <div class="card" style="margin-top: 20px;">
+          <h3>Manual Dataset Manifest & Offline Downloads</h3>
+          <p class="hint-text">If automatic download is unavailable or you prefer offline ingestion, download these files and click Ingest.</p>
+          <div id="manifest-table-container"></div>
+          <div class="upload-section">
+            <h4>Upload Dataset File Directly</h4>
+            <div class="upload-form">
+              <input type="file" id="upload-file">
+              <input type="text" id="upload-dataset-id" placeholder="Dataset ID (e.g. L1, X2)">
+              <select id="upload-kind">
+                <option value="constitution">Constitution</option>
+                <option value="cases">Cases</option>
+              </select>
+              <input type="text" id="upload-url" placeholder="Source URL">
+              <input type="text" id="upload-license" placeholder="License (e.g. MIT)">
+              <button id="upload-submit-btn" class="btn btn-primary">Upload & Ingest</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Privacy & Compliance Footer -->
+    <footer class="footer">
+      <div class="privacy-strip">
+        <label>
+          <input type="checkbox" id="consent-check" checked>
+          I consent to storing anonymized English metadata for this session (DPDP Act compliant).
+        </label>
+        <button id="delete-data-btn" class="btn btn-sm btn-danger">Erase My Data</button>
+      </div>
+      <p class="copyright">LegalEase · Designed for Bharat · Public Open Source Software</p>
+    </footer>
+  </div>
+  <script src="/static/app.js"></script>
+</body>
+</html>

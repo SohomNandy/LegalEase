@@ -1,0 +1,32 @@
+# Secrets and environment
+.env
+.env.*
+!.env.example
+LegalEase.txt
+
+# Media and large files
+*.mp4
+Recording*
+
+# Data, SQLite and models
+data/
+manual_data/
+models/
+*.sqlite
+*.sqlite3
+*.db
+
+# Temporary and build artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+tests/newman_report.json
+receipt.pdf
+*.wav
+*.mp3
+
+# Virtual environments
+venv/
+.venv/
+env/

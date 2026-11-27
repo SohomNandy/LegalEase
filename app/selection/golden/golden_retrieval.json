@@ -1,0 +1,62 @@
+[
+  {
+    "query": "equality before the law and equal protection of laws",
+    "expected_article": "14"
+  },
+  {
+    "query": "prohibition of discrimination on grounds of religion race caste sex place of birth",
+    "expected_article": "15"
+  },
+  {
+    "query": "equality of opportunity in public employment",
+    "expected_article": "16"
+  },
+  {
+    "query": "abolition of untouchability",
+    "expected_article": "17"
+  },
+  {
+    "query": "abolition of titles",
+    "expected_article": "18"
+  },
+  {
+    "query": "freedom of speech and expression and peaceful assembly",
+    "expected_article": "19"
+  },
+  {
+    "query": "protection in respect of conviction for offences double jeopardy self incrimination",
+    "expected_article": "20"
+  },
+  {
+    "query": "protection of life and personal liberty",
+    "expected_article": "21"
+  },
+  {
+    "query": "right to education for children between six and fourteen years",
+    "expected_article": "21A"
+  },
+  {
+    "query": "protection against arrest and detention without informing grounds",
+    "expected_article": "22"
+  },
+  {
+    "query": "prohibition of traffic in human beings and forced labour",
+    "expected_article": "23"
+  },
+  {
+    "query": "prohibition of employment of children in factories and hazardous work",
+    "expected_article": "24"
+  },
+  {
+    "query": "freedom of conscience and free profession practice and propagation of religion",
+    "expected_article": "25"
+  },
+  {
+    "query": "remedies for enforcement of fundamental rights writs habeas corpus mandamus certiorari",
+    "expected_article": "32"
+  },
+  {
+    "query": "persons not to be deprived of property save by authority of law",
+    "expected_article": "300A"
+  }
+]

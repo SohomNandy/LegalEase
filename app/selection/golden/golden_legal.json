@@ -1,0 +1,104 @@
+[
+  {
+    "id": "legal_1",
+    "query": "Can the police arrest me without informing me of the grounds of arrest?",
+    "context": [
+      {
+        "record_id": "con_art_22",
+        "article_no": "22",
+        "text": "No person who is arrested shall be detained in custody without being informed, as soon as may be, of the grounds for such arrest nor shall he be denied the right to consult, and to be defended by, a legal practitioner of his choice."
+      },
+      {
+        "record_id": "con_art_20",
+        "article_no": "20",
+        "text": "No person shall be convicted of any offence except for violation of a law in force at the time of the commission of the act charged as an offence."
+      }
+    ],
+    "expected_articles": ["22"]
+  },
+  {
+    "id": "legal_2",
+    "query": "Is clean drinking water and a clean environment considered part of the right to life?",
+    "context": [
+      {
+        "record_id": "con_art_21",
+        "article_no": "21",
+        "text": "No person shall be deprived of his life or personal liberty except according to procedure established by law."
+      },
+      {
+        "record_id": "con_art_14",
+        "article_no": "14",
+        "text": "The State shall not deny to any person equality before the law or the equal protection of the laws within the territory of India."
+      }
+    ],
+    "expected_articles": ["21"]
+  },
+  {
+    "id": "legal_3",
+    "query": "Does the state discriminate against citizens only on grounds of religion or caste?",
+    "context": [
+      {
+        "record_id": "con_art_15",
+        "article_no": "15",
+        "text": "The State shall not discriminate against any citizen on grounds only of religion, race, caste, sex, place of birth or any of them."
+      },
+      {
+        "record_id": "con_art_16",
+        "article_no": "16",
+        "text": "There shall be equality of opportunity for all citizens in matters relating to employment or appointment to any office under the State."
+      }
+    ],
+    "expected_articles": ["15"]
+  },
+  {
+    "id": "legal_4",
+    "query": "Can an untouchability practice be enforced legally?",
+    "context": [
+      {
+        "record_id": "con_art_17",
+        "article_no": "17",
+        "text": "Untouchability is abolished and its practice in any form is forbidden. The enforcement of any disability arising out of Untouchability shall be an offence punishable in accordance with law."
+      },
+      {
+        "record_id": "con_art_18",
+        "article_no": "18",
+        "text": "No title, not being a military or academic distinction, shall be conferred by the State."
+      }
+    ],
+    "expected_articles": ["17"]
+  },
+  {
+    "id": "legal_5",
+    "query": "Can a person directly approach the Supreme Court for enforcement of fundamental rights?",
+    "context": [
+      {
+        "record_id": "con_art_32",
+        "article_no": "32",
+        "text": "The right to move the Supreme Court by appropriate proceedings for the enforcement of the rights conferred by this Part is guaranteed."
+      },
+      {
+        "record_id": "con_art_226",
+        "article_no": "226",
+        "text": "Every High Court shall have power, throughout the territories in relation to which it exercise jurisdiction, to issue to any person or authority directions, orders or writs."
+      }
+    ],
+    "expected_articles": ["32"]
+  },
+  {
+    "id": "legal_6",
+    "query": "Are citizens guaranteed the freedom of speech and expression?",
+    "context": [
+      {
+        "record_id": "con_art_19",
+        "article_no": "19",
+        "text": "All citizens shall have the right to freedom of speech and expression; to assemble peaceably and without arms; to form associations or unions."
+      },
+      {
+        "record_id": "con_art_21",
+        "article_no": "21",
+        "text": "No person shall be deprived of his life or personal liberty except according to procedure established by law."
+      }
+    ],
+    "expected_articles": ["19"]
+  }
+]

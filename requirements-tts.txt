@@ -1,0 +1,4 @@
+# Optional heavy TTS extras for Docker build when INSTALL_TTS_EXTRAS=true
+piper-tts>=1.2.0
+transformers>=4.38.0
+scipy>=1.12.0
