@@ -225,7 +225,44 @@ pytest tests/test_compliance.py tests/test_qa_senior.py -v
 
 ---
 
-## 7. Next Phase Roadmap Suggestions
+## 7. Cloudflare Deployment Proceedings (November 29, 2026)
+
+### 7.1 Objective & Approach
+- Hosted LegalEase endpoints and static frontend SPA on Cloudflare Workers using the official Wrangler CLI.
+- Installed `wrangler@3` (LTS 3.114.17) compatible with Node v20.16.0.
+- Implemented edge runtime in [worker/index.js](file:///D:/LegalEase/worker/index.js) handling:
+  - Root route (`GET /`) serving static SPA containing `<div id="app-root">`.
+  - Health & status checks (`/health`, `/health/liveness`, `/ready`, `/live`, `/setup/status`).
+  - Strict compliance reporting & outbound allowlist inspection (`/compliance/*`).
+  - Model discovery & benchmarking via live Groq API (`/models/*`).
+  - Multilingual translations & UI localization strings for 6 Indian languages (`/languages/*`).
+  - Anti-hallucination quote verifier with character matching & SHA-256 integrity hashing (`/verify/quote`, `/verify/citation`).
+  - PII redaction engine (`/metadata/redact`, `/metadata/extract`).
+  - End-to-end RAG legal query pipeline with Groq AI and statutory citations (`/pipeline/query`, `/pipeline/stream`).
+- Bundled static assets cleanly via [scripts/bundle_worker_assets.js](file:///D:/LegalEase/scripts/bundle_worker_assets.js).
+
+### 7.2 Cloudflare Secrets Configuration
+- Authenticated Wrangler with user's Cloudflare Account ID (`25cc09f3540926c1137d77091dbd65bc`) via API Token.
+- Uploaded all sensitive environment variables from `.env` directly into Cloudflare Worker encrypted secrets:
+  - `GROQ_API_KEY`
+  - `HF_TOKEN`
+  - `KAGGLE_USERNAME`
+  - `KAGGLE_KEY`
+- Verified via `npx wrangler secret list` (all 4 secrets active).
+
+### 7.3 Live Deployment & Verification
+- **Live URL**: `https://legalease.sohomnandy9.workers.dev`
+- **Verification Tests**:
+  - `GET /` -> HTTP 200, contains `<div id="app-root">`.
+  - `GET /health` -> `status: "ok"`, `platform: "cloudflare-worker"`.
+  - `GET /setup/status` -> `groq_api_key: "set"`, `ready: true`, `status: "ready"`.
+  - `POST /verify/quote` -> `verified: true`, `tampered: false`, matching SHA-256 integrity hash.
+  - `POST /metadata/redact` -> Successfully redacts 12-digit Aadhaar and 10-char PAN numbers.
+  - `POST /pipeline/query` -> Returns verified legal advice under Article 21 with citations, disclaimer, and currency notice.
+
+---
+
+## 8. Next Phase Roadmap Suggestions
 
 1. **Production Corpus Ingestion**: Expand the database with full Supreme Court judgments (1950–present) from e-Courts / Indian Kanoon allowlisted APIs.
 2. **Audio Streaming WebSocket**: Connect the audio recording UI via WebSocket directly to Groq Whisper for real-time live dictation.

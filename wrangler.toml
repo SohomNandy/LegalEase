@@ -1,0 +1,21 @@
+name = "legalease"
+main = "worker/index.js"
+compatibility_date = "2024-04-03"
+account_id = "25cc09f3540926c1137d77091dbd65bc"
+
+[assets]
+directory = "./app/static"
+binding = "ASSETS"
+
+[vars]
+ENVIRONMENT = "production"
+ALLOW_PUBLIC_SCRAPING = "false"
+SCRAPE_DELAY_SECONDS = "2"
+ALLOW_OUT_OF_LIST_MODELS = "false"
+ALLOW_NONCOMMERCIAL_MODELS = "false"
+ALLOW_UNLICENSED = "false"
+METADATA_RETENTION_DAYS = "90"
+EMBEDDING_BACKEND = "sentence-transformers"
+HF_HUB_OFFLINE = "false"
+INSTALL_TTS_EXTRAS = "false"
+DEFAULT_LANGUAGE = "en"
